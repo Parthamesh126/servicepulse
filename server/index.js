@@ -13,8 +13,13 @@ app.get('/api/dashboard', (req, res, next) => {
 app.use('/api', (_req, res) => res.status(404).json({ error: 'API endpoint not found.' }));
 app.use(express.static(fileURLToPath(new URL('../dist', import.meta.url))));
 app.use((error, _req, res, _next) => res.status(error.status || 500).json({ error: error.status ? error.message : 'Unable to serve dataset.' }));
-const server = app.listen(3001, '127.0.0.1', () => {
-  console.log('ServicePulse API: http://127.0.0.1:3001');
+const PORT = process.env.PORT || 3001;
+const HOST = process.env.NODE_ENV === 'production'
+  ? '0.0.0.0'
+  : '127.0.0.1';
+
+const server = app.listen(PORT, HOST, () => {
+  console.log(`ServicePulse API listening on ${HOST}:${PORT}`);
 });
 server.on('error', (error) => {
   console.error(`Unable to start API: ${error.message}`);
