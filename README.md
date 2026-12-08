@@ -4,6 +4,14 @@ ServicePulse is an operations dashboard designed to help an operations lead revi
 
 It highlights service deterioration, request volume, error rates, operational costs, and data quality issues, helping the operations lead identify which services require investigation.
 
+## Live Demo
+
+**[Open ServicePulse — Operations Dashboard](https://servicepulse-67ow.onrender.com/)**
+
+The application is deployed on Render as a single web service serving both the React frontend and Express REST API.
+
+**Note:** The free hosting instance may experience a cold start after inactivity. Please allow about a minute or longer for the application to load.
+
 ## Getting Started
 
 ### Prerequisites
@@ -61,7 +69,7 @@ On Windows PowerShell systems that restrict npm scripts, use `npm.cmd` instead o
 
 ## Key Operational Finding
 
-The dashboard automatically identifies the `search` service in `ap-southeast-1` as requiring investigation.
+The dashboard automatically identifies the `search` service as requiring investigation.
 
 Comparing October 24–30, 2026, with October 17–23, 2026:
 
@@ -242,6 +250,12 @@ The Last 7 Days preset cannot evaluate a seven-versus-seven-day comparison. Sele
 | GET | `/api/meta` | Services, date bounds, record counts, and source quality information |
 | GET | `/api/dashboard` | Dashboard metrics, trends, service summaries, quality findings, and alerts |
 
+### Live API Examples
+
+- [Service metadata](https://servicepulse-67ow.onrender.com/api/meta)
+- [Full dashboard data](https://servicepulse-67ow.onrender.com/api/dashboard)
+- [Filtered search service data](https://servicepulse-67ow.onrender.com/api/dashboard?service=search&from=2026-10-17&to=2026-10-30)
+
 ### Filtered Request Example
 
 ```http
@@ -256,7 +270,7 @@ Supported optional query parameters:
 
 Invalid dates, reversed date ranges, and unknown services return HTTP 400. Valid ranges outside the dataset return an empty result. Unknown API endpoints return HTTP 404.
 
-The API returns unrounded numeric values; formatting is handled by the frontend.
+The API returns numeric metrics; display formatting is handled by the frontend.
 
 ## Project Structure
 
@@ -285,6 +299,7 @@ servicepulse/
 ├── package.json
 ├── package-lock.json
 ├── vite.config.js
+├── .gitattributes
 ├── .gitignore
 └── README.md
 ```
@@ -318,6 +333,7 @@ Open http://127.0.0.1:3001.
 - API regression totals: verified.
 - Automatic deterioration detection: verified against the supplied dataset.
 - Original dataset integrity: verified using SHA-256.
+- Render deployment: public application URL available; metadata and dashboard API endpoints manually checked.
 
 Tests cover duplicate removal, conflicting records, missing latency, negative costs, weighted error rates, coverage, date filtering, invalid queries, alert thresholds, insufficient history, zero baselines, integer-cent aggregation, and CSV safety.
 
@@ -362,6 +378,7 @@ I manually resolved a local server port conflict, reran the automated tests and 
 - Daily p95 values cannot be combined into a true global percentile.
 - Authentication, persistence, and scheduled data refresh are outside the assignment scope.
 - The production build reports a non-blocking JavaScript bundle-size warning.
+- Free Render hosting may introduce a cold-start delay after inactivity.
 - A comprehensive cross-browser and screen-reader accessibility audit has not been performed.
 
 ## Future Improvement
