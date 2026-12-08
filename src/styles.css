@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-canvas: #f3f6f5;
+  --color-ink: #203d36;
+  --color-muted: #445c52;
+  --color-brand: #176b5d;
+  --color-brand-soft: #eaf4ef;
+  --color-line: #dce6e0;
+  --color-warning: #925a16;
+  --color-warning-soft: #fff5e5;
+  --radius-panel: 0.875rem;
+  --radius-control: 0.5rem;
+  --spacing-gutter: 1.25rem;
+}
+
+@layer base {
+  body { @apply m-0 bg-canvas font-sans text-sm leading-relaxed text-ink antialiased; }
+  button, summary { @apply cursor-pointer; }
+  button, a, input, select, summary { @apply focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand; }
+  summary { @apply py-1 text-xs font-medium text-muted; }
+  details > p { @apply mt-2 text-xs leading-relaxed text-muted; }
+  svg.lucide { @apply shrink-0; }
+}
